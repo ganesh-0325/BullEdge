@@ -1,0 +1,275 @@
+/* ============================================
+   BullEdge - Authentication Pages
+   Centered auth card. Global tokens only.
+   ============================================ */
+
+.auth-section {
+    background: #F8FAFC;
+    background: var(--color-background, #F8FAFC);
+}
+
+.auth-container {
+    max-width: 520px;
+}
+
+.auth-card h2 {
+    margin-bottom: 4px;
+}
+
+.auth-card > .section-subtitle {
+    margin-bottom: 24px;
+}
+
+.auth-card .btn-block {
+    width: 100%;
+    min-height: 46px;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.875rem;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-size: 0.9375rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+}
+
+.auth-switch a {
+    font-weight: 600;
+}
+
+.auth-card .alert p {
+    margin-bottom: 12px;
+}
+
+.auth-card .alert p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 20px;
+    }
+}
+
+/* ---------- Password visibility toggle ---------- */
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap .form-control {
+    padding-right: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    color: #64748B;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #16A34A;
+    background: #F1F5F9;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #16A34A;
+    outline-offset: 1px;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* ---------- Strength meter ---------- */
+.strength-block {
+    margin-top: 10px;
+}
+
+.strength-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.8125rem;
+    color: #64748B;
+    margin-bottom: 6px;
+}
+
+.strength-label {
+    font-weight: 600;
+    color: #111827;
+}
+
+.strength-track {
+    height: 8px;
+    background: #F1F5F9;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 9999px;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.strength-fill.is-weak { background: #F59E0B; }
+.strength-fill.is-fair { background: #2563EB; }
+.strength-fill.is-good { background: #16A34A; }
+.strength-fill.is-strong { background: #15803D; }
+
+/* ---------- Requirement checklist ---------- */
+.req-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 0.8125rem;
+}
+
+.req-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748B;
+}
+
+.req-item .icon-met {
+    display: none;
+    color: #16A34A;
+}
+
+.req-item.met {
+    color: #15803D;
+}
+
+.req-item.met .icon-met {
+    display: inline-flex;
+}
+
+.req-item.met .icon-unmet {
+    display: none;
+}
+
+.req-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* ---------- Confirm match indicator ---------- */
+.match-msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.match-msg[hidden] {
+    display: none;
+}
+
+.match-msg .match-icon {
+    display: inline-flex;
+    color: inherit;
+}
+
+.match-msg .match-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.match-ok {
+    color: #15803D;
+}
+
+.match-pending {
+    color: #64748B;
+}
+
+/* ---------- Disabled submit ---------- */
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .strength-fill,
+    .password-toggle {
+        transition: none;
+    }
+}
+
+/* ---------- Collapsible requirements toggle ---------- */
+.req-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    margin-top: 8px;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #64748B;
+    transition: color 0.2s ease;
+}
+
+.req-toggle:hover {
+    color: #16A34A;
+}
+
+.req-toggle:focus-visible {
+    outline: 2px solid #16A34A;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.req-toggle .chevron {
+    transition: transform 0.2s ease;
+}
+
+.req-toggle[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+}
+
+.req-list[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .req-toggle,
+    .req-toggle .chevron {
+        transition: none;
+    }
+}

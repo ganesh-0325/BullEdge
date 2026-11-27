@@ -1,0 +1,142 @@
+/* ============================================
+   BullEdge - Contact Page Styles
+   Two-column info + form. Global tokens only.
+   ============================================ */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.contact-info h2 {
+    margin-bottom: 8px;
+}
+
+.contact-info > .section-subtitle {
+    margin-bottom: 24px;
+}
+
+.contact-info .info-card {
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.contact-info .info-card h4 {
+    margin: 12px 0 6px;
+}
+
+.contact-info .info-card p {
+    margin: 0 0 6px;
+    color: #334155;
+    font-size: 0.9375rem;
+}
+
+.contact-info .info-note {
+    font-size: 0.8125rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+}
+
+.contact-form-card h2 {
+    margin-bottom: 4px;
+}
+
+.contact-form-card > .section-subtitle {
+    margin-bottom: 24px;
+}
+
+.contact-form-card .btn {
+    width: 100%;
+    min-height: 46px;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+/* Validation summary */
+.validation-summary {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    color: #991B1B;
+    font-size: 0.875rem;
+}
+
+.validation-summary ul {
+    margin: 8px 0 0 18px;
+}
+
+/* Success / error panels */
+.alert {
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    animation: beFadeIn 0.4s ease both;
+}
+
+.alert strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.alert p {
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+.alert-success {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+}
+
+.alert-success p {
+    color: #166534;
+}
+
+.alert-error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+}
+
+/* Page-specific wrappers (used alongside .page-header / .section) */
+.contact-hero {
+    /* Inherits the navy .page-header band from guest.css */
+}
+
+.contact-section {
+    padding: 48px 0;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 32px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-form-card {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alert {
+        animation: none;
+    }
+}

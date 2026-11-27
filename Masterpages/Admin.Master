@@ -1,0 +1,195 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="BullEdge.AdminMaster" %>
+
+<%@ Register TagPrefix="uc" TagName="Sidebar" Src="~/Controls/Sidebar.ascx" %>
+<%@ Register TagPrefix="uc" TagName="Footer" Src="~/Controls/Footer.ascx" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <script type="text/javascript">
+        // Apply the saved sidebar state before first paint so the
+        // sidebar never flashes expanded on page load.
+        try {
+            if (localStorage.getItem('be-admin-sidebar') === 'collapsed') {
+                document.documentElement.className += ' sb-collapsed';
+            }
+        } catch (e) { /* private mode: sidebar simply starts expanded */ }
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="<%= ResolveUrl("~/Content/Images/logo.png") %>" />
+    <title>BullEdge - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/site.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/navbar.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/footer.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/forms.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/tables.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/admin.css") %>?v=3" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/responsive.css") %>?v=5" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" />
+        <div class="admin-layout">
+            <uc:Sidebar ID="Sidebar1" runat="server" />
+            <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+            <div class="admin-main">
+                <header class="admin-header">
+                    <div class="admin-header-inner">
+                        <button type="button" class="icon-btn" onclick="toggleAdminSidebar()" aria-label="Toggle navigation menu" title="Toggle navigation menu">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        </button>
+                        <h1>Admin Panel</h1>
+                    </div>
+                </header>
+
+                <main class="admin-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+
+                <uc:Footer ID="Footer1" runat="server" />
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            /** @type {HTMLDivElement|null} */
+            var layout = document.querySelector('.admin-layout');
+            /** @type {HTMLElement|null} */
+            var sidebar = document.querySelector('.admin-sidebar');
+            var STORAGE_KEY = 'be-admin-sidebar';
+
+            function isMobile() {
+                return window.matchMedia('(max-width: 768px)').matches;
+            }
+
+            // On desktop the button shrinks the sidebar to an icon rail
+            // (choice remembered per browser). On mobile it slides the
+            // sidebar in and out of view.
+            // Declared as a top-level function so the inline onclick="toggleAdminSidebar()"
+            // in the header button resolves it without adding a property to window.
+function toggleAdminSidebar() {
+                   if (isMobile() && sidebar) {
+                       sidebar.classList.toggle('active');
+                       syncBackdrop();
+                       return;
+                   }
+                   if (layout) {
+                       var collapsed = layout.classList.toggle('collapsed');
+                       document.documentElement.classList.toggle('sb-collapsed', collapsed);
+                       try {
+                           localStorage.setItem(STORAGE_KEY, collapsed ? 'collapsed' : 'expanded');
+                       } catch (e) { /* private mode: just skip remembering */ }
+                   }
+               }
+
+               // On a phone the open sidebar covers the header button, so a
+               // tappable backdrop is the only way back out. It sits below the
+               // sidebar and above the page content.
+               function syncBackdrop() {
+                   var backdrop = document.getElementById('sidebarBackdrop');
+                   if (!backdrop) return;
+                   var open = !!(sidebar && sidebar.classList.contains('active'));
+                   if (open) {
+                       backdrop.classList.add('show');
+                   } else {
+                       backdrop.classList.remove('show');
+                   }
+               }
+
+               function closeSidebarOnMobile() {
+                   if (!isMobile() || !sidebar) return;
+                   sidebar.classList.remove('active');
+                   syncBackdrop();
+               }
+
+            function restoreState() {
+                try {
+                    if (!isMobile() && localStorage.getItem(STORAGE_KEY) === 'collapsed' && layout) {
+                        layout.classList.add('collapsed');
+                        document.documentElement.classList.add('sb-collapsed');
+                    }
+                } catch (e) { /* no-op */ }
+            }
+
+            // Grid commands run as partial postbacks (UpdatePanel), which
+            // replace table HTML in place. Remember the scroll position
+            // across each async refresh so the view never jumps.
+            function keepScrollOnPartialUpdates() {
+                // Sys is added at runtime by the ASP.NET AJAX ScriptManager, so it is
+                // not part of the Window type. Read it through an untyped reference.
+                /** @type {any} */
+                var host = window;
+                var SysGlobal = host.Sys;
+                try {
+                    if (typeof SysGlobal === 'undefined' || !SysGlobal.WebForms) {
+                        return;
+                    }
+                    var prm = SysGlobal.WebForms.PageRequestManager.getInstance();
+                    var sx = 0, sy = 0;
+                    prm.add_beginRequest(function () {
+                        sx = window.scrollX || window.pageXOffset || 0;
+                        sy = window.scrollY || window.pageYOffset || 0;
+                    });
+                    prm.add_endRequest(function () {
+                        window.scrollTo(sx, sy);
+                    });
+                } catch (e) { /* no-op */ }
+            }
+            function markCurrentPage() {
+                try {
+                    if (!sidebar) return;
+                    var path = window.location.pathname.toLowerCase();
+                    /** @type {NodeListOf<HTMLAnchorElement>} */
+                    var links = sidebar.querySelectorAll('.sidebar-menu a');
+                    for (var i = 0; i < links.length; i++) {
+                        var href = (links[i].getAttribute('href') || '').toLowerCase();
+                        var file = href.substring(href.lastIndexOf('/') + 1);
+                        if (file && path.indexOf(file) >= 0) {
+                            links[i].classList.add('active');
+                        }
+                    }
+                } catch (e) { /* no-op */ }
+            }
+
+            function init() {
+                restoreState();
+                markCurrentPage();
+                keepScrollOnPartialUpdates();
+                /** @type {HTMLButtonElement|null} */
+                var collapseBtn = document.getElementById('sidebarCollapseBtn');
+                if (collapseBtn) {
+                    collapseBtn.addEventListener('click', function () { toggleAdminSidebar(); });
+                }
+                var backdrop = document.getElementById('sidebarBackdrop');
+                if (backdrop) {
+                    backdrop.addEventListener('click', closeSidebarOnMobile);
+                }
+                if (sidebar) {
+                    var navLinks = sidebar.querySelectorAll('.sidebar-menu a');
+                    for (var i = 0; i < navLinks.length; i++) {
+                        navLinks[i].addEventListener('click', closeSidebarOnMobile);
+                    }
+                }
+                syncBackdrop();
+                window.addEventListener('resize', function () {
+                    if (!isMobile() && sidebar) {
+                        sidebar.classList.remove('active');
+                    }
+                    syncBackdrop();
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        </script>
+    </form>
+</body>
+</html>

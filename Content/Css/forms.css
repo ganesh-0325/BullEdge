@@ -1,0 +1,187 @@
+/* ============================================
+   BullEdge - Form Styles
+   ============================================ */
+
+/* Form Group */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.form-label .required {
+    color: #DC2626;
+    margin-left: 2px;
+}
+
+/* Text Inputs */
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--text);
+    background-color: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.form-control::placeholder {
+    color: var(--secondary);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: var(--bg);
+    cursor: not-allowed;
+}
+
+/* Textarea */
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Select */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+/* Checkbox & Radio */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.form-check input[type="checkbox"],
+.form-check input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.form-check label {
+    font-size: 0.9375rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* Help Text */
+.form-help {
+    font-size: 0.8125rem;
+    color: var(--secondary);
+    margin-top: 6px;
+}
+
+/* Validation */
+.form-error {
+    font-size: 0.8125rem;
+    color: #DC2626;
+    margin-top: 6px;
+}
+
+.form-control.is-invalid {
+    border-color: #DC2626;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.form-control.is-valid {
+    border-color: var(--green);
+}
+
+/* Form Row */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Inline Form */
+.form-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-inline .form-control {
+    width: auto;
+}
+
+/* Input Group */
+.input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.input-group .form-control {
+    flex: 1;
+    border-radius: 0;
+}
+
+.input-group .form-control:first-child {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.input-group .form-control:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    background-color: var(--bg);
+    border: 1.5px solid var(--border);
+    color: var(--secondary);
+    font-size: 0.9375rem;
+}
+
+.input-group-text:first-child {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.input-group-text:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Form Card */
+.form-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h2 {
+    margin-bottom: 24px;
+    font-size: 1.375rem;
+}
+
+.form-card h3 {
+    margin-bottom: 20px;
+    font-size: 1.125rem;
+}

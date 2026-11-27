@@ -1,0 +1,119 @@
+# ============================================================
+# BullEdge - ASP.NET Web Forms (.NET Framework 4.8) gitignore
+# Keep: Web.config, *.aspx/*.cs/*.Master, Database/*.sql,
+#       Content/**, Scripts/**, Media/** (course content), Properties/
+# ============================================================
+
+# ---- Visual Studio workspace / user state ----
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.VC.db
+*.VC.opendb
+*.pidb
+*.svclog
+*.scc
+
+# ---- Build output ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Oo]ut/
+[Oo]utput/
+Generated Files/
+Generated_Code/
+*.build.csdef
+
+# ---- NuGet ----
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/[Pp]ackages/*/
+
+# ---- Publish / deployment ----
+*.publish.xml
+*.pubxml
+*.azurePubxml
+PublishScripts/
+AppPackages/
+BundleArtifacts/
+*.publishsettings
+*.pfx
+
+# ---- Test / coverage / logs ----
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+[Ll]og/
+[Ll]ogs/
+*.log
+!Database/*.log
+
+# ---- ReSharper / JetBrains Rider ----
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.DotSettings.cache
+.idea/
+*.sln.iml
+
+# ---- Node front-end tooling (if added later) ----
+node_modules/
+bower_components/
+npm-debug.log*
+yarn-error.log*
+
+# ---- OS junk ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# ---- Editor / temp files ----
+*~
+*.tmp
+*.bak
+*.swp
+*.diff
+*.patch
+~$*
+
+# ---- SQL Server local files ----
+*.mdf
+*.ldf
+*.ndf
+App_Data/*.mdf
+App_Data/*.ldf
+
+# ---- BullEdge runtime-generated content ----
+# Mail actually sent during development ends up here
+App_Data/MailDrop/
+# Certificates are produced on demand by the app
+Media/Certificates/*
+# Uploads that are only scratch files
+*.vshost.*
+*.vshost.*.manifest
+
+# ---- Local secrets (never commit real keys) ----
+secrets.json
+*.local.json
+appsettings.*.local.json
+.env
+.env.*

@@ -1,0 +1,38 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Learner.Master.cs" Inherits="BullEdge.LearnerMaster" %>
+
+<%@ Register TagPrefix="uc" TagName="Navbar" Src="~/Controls/Navbar.ascx" %>
+<%@ Register TagPrefix="uc" TagName="Footer" Src="~/Controls/Footer.ascx" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="<%= ResolveUrl("~/Content/Images/logo.png") %>" />
+    <title>BullEdge - Learner Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/site.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/navbar.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/footer.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/forms.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/tables.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/responsive.css") %>?v=5" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/learner.css") %>?v=6" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/quiz.css") %>?v=1" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/Css/auth.css") %>?v=1" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <uc:Navbar ID="Navbar1" runat="server" />
+
+        <main class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <uc:Footer ID="Footer1" runat="server" />
+    </form>
+</body>
+</html>

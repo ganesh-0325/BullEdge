@@ -1,0 +1,451 @@
+/* ============================================
+   BullEdge - Home Page Styles
+   ============================================ */
+
+/* Section Badge */
+.section-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #F0FDF4;
+    color: var(--green);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    margin-bottom: 12px;
+}
+
+/* Section Header */
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    margin-bottom: 8px;
+}
+
+.section-header .section-subtitle {
+    margin-bottom: 0;
+}
+
+.section-header > div {
+    margin-bottom: 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a2942 100%);
+    padding: 80px 0 60px;
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: rgba(22, 163, 74, 0.15);
+    color: var(--green);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    margin-bottom: 20px;
+}
+
+.hero-section h1 {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-section h1 span {
+    color: var(--green);
+}
+
+.hero-section p {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 560px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.hero-buttons .btn-outline {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--white);
+}
+
+.hero-buttons .btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--white);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 48px;
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stat-number {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.hero-stat-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Introduction Section */
+.intro-section {
+    background-color: var(--white);
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.intro-content h2 {
+    margin-bottom: 16px;
+}
+
+.intro-content > p {
+    color: var(--secondary);
+    margin-bottom: 16px;
+}
+
+.intro-list {
+    list-style: none;
+    margin-top: 24px;
+}
+
+.intro-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 0.9375rem;
+}
+
+.intro-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.intro-visual {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.intro-card {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: border-color 0.2s ease;
+}
+
+.intro-card:hover {
+    border-color: var(--green);
+}
+
+.intro-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.intro-card h4 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.intro-card p {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    margin: 0;
+}
+
+/* Step Section */
+.step-section {
+    background-color: var(--bg);
+}
+
+.step-grid {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+}
+
+.step-item {
+    text-align: center;
+    max-width: 200px;
+    padding: 0 16px;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background-color: var(--green);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.step-item h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.step-item p {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    margin: 0;
+}
+
+.step-connector {
+    width: 60px;
+    height: 2px;
+    background-color: var(--border);
+    margin-top: 24px;
+    flex-shrink: 0;
+}
+
+/* Courses Section */
+.courses-section {
+    background-color: var(--white);
+}
+
+.courses-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.course-card-image {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.course-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.course-card-icon {
+    font-size: 2.5rem;
+}
+
+.course-card-duration {
+    font-size: 0.8125rem;
+    color: var(--secondary);
+}
+
+/* Journey Section */
+.journey-section {
+    background-color: var(--bg);
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.journey-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journey-card:hover {
+    border-color: var(--green);
+    box-shadow: var(--shadow-md);
+}
+
+.journey-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.journey-card h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.journey-card p {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    margin: 0;
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a2942 100%);
+    padding: 60px 0;
+}
+
+.cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    color: var(--white);
+    font-size: 1.875rem;
+    margin-bottom: 16px;
+}
+
+.cta-content p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.0625rem;
+    margin-bottom: 32px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.cta-buttons .btn-outline {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--white);
+}
+
+.cta-buttons .btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--white);
+}
+
+/* Responsive - Home Page */
+@media (max-width: 1024px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journey-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0 40px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-stats {
+        gap: 32px;
+    }
+
+    .hero-stat-number {
+        font-size: 1.5rem;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .step-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .step-connector {
+        width: 2px;
+        height: 24px;
+        margin: 0;
+    }
+
+    .courses-section .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 16px;
+    }
+}

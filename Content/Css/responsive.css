@@ -1,0 +1,238 @@
+/* ============================================
+   BullEdge - Responsive Styles
+   ============================================ */
+
+/* Large Screens (1024px and below) */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .features {
+        flex-wrap: wrap;
+    }
+
+    .feature-card {
+        flex: 1 1 calc(50% - 16px);
+        min-width: 280px;
+    }
+}
+
+/* Medium Screens (768px and below) */
+@media (max-width: 768px) {
+    h1 { font-size: 1.875rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    /* Navbar Mobile */
+    .navbar-container {
+        height: 60px;
+    }
+
+    .navbar-links {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        display: none;
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-links li {
+        width: 100%;
+    }
+
+    .navbar-links li a {
+        display: block;
+        padding: 12px 16px;
+        width: 100%;
+        /* The dropdown panel is white, so the desktop navbar's translucent
+           white link colour has to be replaced or the links are invisible. */
+        color: var(--text);
+    }
+
+    .navbar-links li a:hover,
+    .navbar-links li a:focus {
+        color: var(--green);
+        background-color: #F1F5F9;
+    }
+
+    .navbar-links li a:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: -2px;
+    }
+
+    .navbar-links li a.active {
+        color: var(--green-hover);
+        background-color: #ECFDF5;
+    }
+
+    .navbar-links li a::after {
+        display: none;
+    }
+
+    .nav-user {
+        color: var(--text);
+    }
+
+    .navbar-links .btn-nav-login {
+        color: var(--text);
+        border-color: var(--border);
+    }
+
+    .navbar-links .btn-nav-login:hover {
+        color: var(--green);
+        background-color: #F1F5F9;
+    }
+
+    .navbar-links .btn-nav-logout {
+        color: #DC2626;
+    }
+
+    .navbar-links .btn-nav-logout:hover {
+        color: #B91C1C;
+        background-color: #FEF2F2;
+    }
+
+    .navbar-links .btn-nav-register {
+        margin-left: 0;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    .navbar-toggle {
+        display: block;
+    }
+
+    /* Features */
+    .features {
+        flex-direction: column;
+    }
+
+    .feature-card {
+        flex: 1 1 100%;
+    }
+
+    /* Footer Mobile */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* Form Mobile */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Admin Layout Mobile */
+    .admin-sidebar {
+        position: fixed;
+        left: -260px;
+        transition: left 0.3s ease;
+        z-index: 1100;
+    }
+
+    .admin-sidebar.active {
+        left: 0;
+    }
+
+    /* Tapping outside the open drawer closes it: the drawer itself covers the
+       header button, so this is the only way back on a phone. */
+    .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background-color: rgba(11, 18, 32, 0.55);
+        z-index: 1050;
+    }
+
+    .sidebar-backdrop.show {
+        display: block;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    /* Table Mobile */
+    .table-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .table-search .form-control {
+        width: 100%;
+    }
+
+    .table-pagination {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+}
+
+/* Small Screens (480px and below) */
+@media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.875rem;
+    }
+
+    .btn-lg {
+        padding: 12px 24px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    /* Course Card Mobile */
+    .course-card-image {
+        height: 140px;
+    }
+
+    .course-card-body {
+        padding: 16px;
+    }
+
+    /* Hero Mobile */
+    .hero {
+        padding: 32px 16px;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+}

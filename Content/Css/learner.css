@@ -1,0 +1,871 @@
+/* ============================================
+   BullEdge - Learner Dashboard Styles
+   Personal learning home. Global tokens only.
+   ============================================ */
+
+/* Welcome band reuses .page-header; dashboard content below */
+.dash-section {
+    padding: 40px 0;
+}
+
+/* Hidden panels are removed from the DOM, so only the sections that are
+   actually stacked need their top padding collapsed. */
+.dash-section ~ .dash-section {
+    padding-top: 0;
+}
+
+/* Section heading to card rhythm */
+.dash-section .section-header {
+    margin-bottom: 20px;
+}
+
+/* Continue-learning feature cards */
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.dash-course-card {
+    display: flex;
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.dash-course-card:hover {
+    transform: translateY(-3px);
+    border-color: #16A34A;
+    border-color: var(--color-green, #16A34A);
+    box-shadow: 0 10px 22px rgba(11, 18, 32, 0.12);
+}
+
+.dash-course-visual {
+    width: 140px;
+    flex-shrink: 0;
+}
+
+.dash-course-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Dashboard welcome row with profile avatar */
+.welcome-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #16A34A;
+    color: #FFFFFF;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
+}
+
+.welcome-text h1 {
+    margin: 0 0 4px;
+}
+
+.welcome-text p {
+    margin: 0;
+}
+
+/* Equal-height cards with CTAs pinned to the bottom */
+.dash-course-card {
+    height: 100%;
+}
+
+.dash-course-body > a.btn:last-child {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+@media (max-width: 480px) {
+    .avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1.125rem;
+    }
+
+    .welcome-row {
+        gap: 12px;
+    }
+}
+
+.dash-course-body h3 {
+    font-size: 1.0625rem;
+    margin: 8px 0;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin-bottom: 6px;
+}
+
+.progress-meta strong {
+    color: #111827;
+    color: var(--color-text, #111827);
+}
+
+.next-label {
+    font-size: 0.875rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin: 12px 0 16px;
+}
+
+.next-label strong {
+    color: #111827;
+    color: var(--color-text, #111827);
+    font-weight: 600;
+}
+
+/* Compact enrolled-course rows */
+.my-course-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+.my-course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-course-info h4 {
+    font-size: 1rem;
+    margin: 6px 0 4px;
+}
+
+.my-course-info p {
+    font-size: 0.8125rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin: 0;
+}
+
+/* Progress summary stat boxes */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.summary-box {
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+.summary-number {
+    display: block;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #0B1220;
+    color: var(--color-navy, #0B1220);
+}
+
+.summary-label {
+    font-size: 0.875rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+}
+
+/* Empty state */
+.empty-card {
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px dashed #CBD5E1;
+    border-radius: 14px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.empty-card h3 {
+    margin-bottom: 8px;
+}
+
+.empty-card p {
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin-bottom: 24px;
+}
+
+/* Certificate rows reuse .my-course-row */
+
+@media (max-width: 900px) {
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dash-course-card {
+        flex-direction: column;
+    }
+
+    .dash-course-visual {
+        width: 100%;
+        height: 110px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .my-course-row {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .my-course-row .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-course-card {
+        transition: none;
+    }
+
+    .dash-course-card:hover {
+        transform: none;
+    }
+}
+
+/* Quiz Result Styles */
+.result-hero {
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.result-icon {
+    display: inline-flex;
+    margin-bottom: 16px;
+}
+
+.result-icon.pass {
+    color: #16A34A;
+}
+
+.result-icon.fail {
+    color: #EF4444;
+}
+
+.result-score {
+    display: block;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #0B1220;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.result-hero .badge {
+    font-size: 0.875rem;
+    padding: 6px 14px;
+}
+
+.cta-buttons .btn {
+    min-width: 160px;
+}
+
+@media (max-width: 480px) {
+    .result-score {
+        font-size: 2.25rem;
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .cta-buttons .btn:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* ============================================
+   PART 15 - Sequential learning styles
+   ============================================ */
+
+/* Curriculum list with states */
+.cur-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cur-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.cur-item.done {
+    border-left: 4px solid #16A34A;
+}
+
+.cur-item.current {
+    border-left: 4px solid #2563EB;
+}
+
+.cur-item.locked {
+    opacity: 0.75;
+    background: #F8FAFC;
+    background: var(--color-background, #F8FAFC);
+}
+
+.cur-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+.cur-item.done .cur-icon {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.cur-item.current .cur-icon {
+    background: #DBEAFE;
+    color: #2563EB;
+}
+
+.cur-item.locked .cur-icon {
+    background: #F1F5F9;
+    color: #94A3B8;
+}
+
+.cur-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.cur-text h4 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.cur-text p {
+    font-size: 0.8125rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin: 0;
+}
+
+/* Two-column learning layout */
+.learn-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.learn-main {
+    order: 1;
+    min-width: 0;
+}
+
+.learn-sidebar {
+    position: sticky;
+    order: 2;
+    top: 88px;
+}
+
+.learn-sidebar h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin-bottom: 12px;
+}
+
+/* Lesson content blocks */
+.lesson-block {
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.lesson-block h3 {
+    margin-bottom: 12px;
+}
+
+.media-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.media-row:last-child {
+    border-bottom: none;
+}
+
+.media-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.media-info h4 {
+    font-size: 0.9375rem;
+    margin-bottom: 2px;
+}
+
+.media-info p {
+    font-size: 0.8125rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin: 0;
+}
+
+.lock-note {
+    font-size: 0.8125rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    background: #F8FAFC;
+    background: var(--color-background, #F8FAFC);
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+}
+
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.breadcrumb {
+    font-size: 0.875rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin-bottom: 8px;
+}
+
+.breadcrumb a {
+    color: #16A34A;
+}
+
+@media (max-width: 900px) {
+    .learn-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .learn-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 480px) {
+    .lesson-nav {
+        flex-direction: column;
+    }
+
+    .lesson-nav .btn {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   PART 17 - Progress tracking styles
+   ============================================ */
+
+/* Per-activity checklist on the lesson page */
+.act-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.act-list li:empty {
+    display: none;
+}
+
+.act-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+}
+
+.act-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.act-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.act-done {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.act-todo {
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+.act-locked {
+    background: #F1F5F9;
+    color: #94A3B8;
+}
+
+/* Filter row on the progress page */
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-row .filter-label {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.filter-row .filter-select {
+    width: 200px;
+}
+
+@media (max-width: 480px) {
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-row .filter-select {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   Shared header + badge (Learner.Master does not
+   load home.css / guest.css, so learner pages
+   define the pieces they use here).
+   ============================================ */
+.page-header {
+    background: #0B1220;
+    background: linear-gradient(135deg, var(--navy, #0B1220) 0%, #1a2942 100%);
+    padding: 48px 0;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.page-header h1 {
+    color: #FFFFFF;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.0625rem;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #F0FDF4;
+    color: #16A34A;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 9999px;
+    margin-bottom: 12px;
+}
+
+/* Light badge for use on the navy .page-header band */
+.section-badge.light {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 36px 0;
+    }
+
+    .page-header h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ============================================
+   PART 25 - Profile & account settings
+   ============================================ */
+.profile-wrap,
+.settings-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.profile-wrap .form-card,
+.settings-wrap .form-card {
+    margin-bottom: 20px;
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid var(--border, #E2E8F0);
+}
+
+.profile-head h2 {
+    margin: 0 0 2px;
+    font-size: 1.25rem;
+}
+
+.profile-head .section-subtitle {
+    margin: 0;
+}
+
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #16A34A;
+    background: var(--color-green, #16A34A);
+    color: #FFFFFF;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50%;
+}
+
+.settings-wrap .form-card h2 {
+    margin-bottom: 4px;
+}
+
+.settings-wrap .form-card > .section-subtitle {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+    .profile-head {
+        gap: 12px;
+    }
+
+    .avatar-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ============================================
+   Course cards - shared polish
+   Used by My Courses, Dashboard, Progress and
+   Certificates. Applies to every current and
+   future .dash-course-card.
+   ============================================ */
+
+/* Desktop: clean two-column grid, equal width and height */
+.dash-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+}
+
+.dash-course-card {
+    height: 100%;
+    align-items: stretch;
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(11, 18, 32, 0.06);
+    overflow: hidden;
+}
+
+/* Hover: subtle lift, keeps the BullEdge green accent */
+.dash-course-card:hover {
+    transform: translateY(-3px);
+    border-color: #16A34A;
+    border-color: var(--color-green, #16A34A);
+    box-shadow: 0 10px 24px rgba(11, 18, 32, 0.12);
+}
+
+/* Body: consistent padding and vertical rhythm */
+.dash-course-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.card-badges .badge {
+    display: inline-flex;
+    align-items: center;
+}
+
+.dash-course-body > .badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin: 0 6px 6px 0;
+}
+
+.dash-course-body h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    min-height: 2.8em;
+}
+
+.dash-course-body .progress-meta {
+    margin-bottom: 8px;
+}
+
+.dash-course-body .next-label {
+    margin: 10px 0 14px;
+    min-height: 3em;
+}
+
+/* Progress bar (shared across the learner portal) */
+.progress-track {
+    height: 10px;
+    background: #F1F5F9;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.progress-track.small {
+    height: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #16A34A;
+    background: var(--color-green, #16A34A);
+    border-radius: 9999px;
+    transition: width 0.6s ease;
+}
+
+.progress-fill.blue {
+    background: #2563EB;
+}
+
+.progress-fill.gold {
+    background: #F59E0B;
+}
+
+/* CTA always sits on the same bottom line */
+.card-actions {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* Tablet and below: single-column layout */
+@media (max-width: 768px) {
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dash-course-body h3,
+    .dash-course-body .next-label {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress-fill {
+        transition: none;
+    }
+}

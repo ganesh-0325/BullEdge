@@ -1,0 +1,172 @@
+/* ============================================
+   BullEdge - About Page Styles
+   Uses global design tokens. No new colors.
+   ============================================ */
+
+.about-hero .hero-buttons.center {
+    display: flex;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.container.narrow {
+    max-width: 860px;
+}
+
+.tagline-strong {
+    font-weight: 600;
+    color: #111827;
+    color: var(--color-text, #111827);
+}
+
+/* Vertical timeline: Browse -> ... -> Certificate */
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: #E2E8F0;
+    background: var(--color-border, #E2E8F0);
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 20px 56px;
+    counter-increment: step;
+}
+
+.timeline li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #16A34A;
+    background: var(--color-green, #16A34A);
+    color: #FFFFFF;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline {
+    counter-reset: step;
+}
+
+.timeline li span {
+    display: block;
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-weight: 500;
+    color: #111827;
+    color: var(--color-text, #111827);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Learner benefit cards */
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.benefit-card {
+    background: #FFFFFF;
+    background: var(--color-white, #FFFFFF);
+    border: 1px solid #E2E8F0;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 14px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-3px);
+    border-color: #16A34A;
+    border-color: var(--color-green, #16A34A);
+    box-shadow: 0 10px 22px rgba(11, 18, 32, 0.12);
+}
+
+.benefit-card .path-icon {
+    margin-bottom: 14px;
+}
+
+.benefit-card h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.benefit-card p {
+    font-size: 0.875rem;
+    color: #64748B;
+    color: var(--color-muted, #64748B);
+    margin: 0;
+}
+
+/* Calm info card (not alarming) */
+.info-card {
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.info-card h4 {
+    color: #1D4ED8;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .benefit-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero .hero-buttons.center {
+        flex-direction: column;
+    }
+
+    .about-hero .hero-buttons.center .btn {
+        width: 100%;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .benefit-card, .benefit-card:hover {
+        transform: none;
+    }
+}

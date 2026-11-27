@@ -1,0 +1,239 @@
+/* ============================================
+   BullEdge - Premium Navbar (Part 6A)
+   Deep navy SaaS navbar, Poppins, animated
+   underline, green active state, CTA lift.
+   ============================================ */
+
+.navbar {
+    background-color: rgba(11, 18, 32, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar.scrolled {
+    background-color: rgba(11, 18, 32, 0.98);
+    box-shadow: 0 8px 24px rgba(2, 6, 17, 0.35);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 68px;
+}
+
+/* Brand: logo + wordmark - SAME for ALL pages */
+.navbar-brand {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.navbar-brand:hover {
+    color: #FFFFFF;
+}
+
+.navbar-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: inline-block;
+}
+
+/* Nav Links */
+.navbar-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links li {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-links li a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+/* Animated underline */
+.navbar-links li a::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #16A34A;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+}
+
+.navbar-links li a:hover {
+    color: #16A34A;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.navbar-links li a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Active page: green text + subtle underline (not a button) */
+.navbar-links li a.active {
+    color: #16A34A;
+    background-color: transparent;
+}
+
+.navbar-links li a.active::after {
+    transform: scaleX(1);
+}
+
+/* Login link */
+.navbar-links .btn-nav-login {
+    color: rgba(255, 255, 255, 0.85);
+    background: transparent;
+}
+
+.navbar-links .btn-nav-login::after {
+    display: none;
+}
+
+.navbar-links .btn-nav-login:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #FFFFFF;
+}
+
+/* Get Started CTA */
+.navbar-links .btn-nav-register {
+    background-color: #16A34A;
+    color: #FFFFFF;
+    padding: 10px 24px;
+    border-radius: 8px;
+    margin-left: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar-links .btn-nav-register::after {
+    display: none;
+}
+
+.navbar-links .btn-nav-register:hover {
+    background-color: #15803D;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(22, 163, 74, 0.45);
+}
+
+/* Authenticated user name */
+.nav-user {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 6px 9px 14px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Logout Link */
+.navbar-links .btn-nav-logout {
+    color: #F87171;
+}
+
+.navbar-links .btn-nav-logout::after {
+    display: none;
+}
+
+.navbar-links .btn-nav-logout:hover {
+    background-color: rgba(248, 113, 113, 0.1);
+    color: #FCA5A5;
+}
+
+/* Admin Navbar */
+.admin-navbar {
+    background-color: #0B1220;
+}
+
+.admin-navbar .navbar-brand {
+    color: #FFFFFF;
+}
+
+.admin-navbar .navbar-links li a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.admin-navbar .navbar-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+}
+
+/* Mobile Menu Toggle */
+.navbar-toggle {
+    display: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 9px 10px;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #FFFFFF;
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile adjustments for nav-user and logout */
+@media (max-width: 768px) {
+    .nav-user {
+        padding: 12px 16px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        margin-top: 8px;
+    }
+
+    .navbar-links .btn-nav-logout {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 8px;
+    }
+}

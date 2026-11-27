@@ -1,0 +1,461 @@
+/* ============================================
+   BullEdge - Premium Certificate
+   Cream + navy + restrained gold. Print-ready.
+   ============================================ */
+
+/* Stage: neutral surface so the document reads as paper */
+.cert-stage {
+    background: #F1F5F9;
+    padding: 48px 24px 64px;
+}
+
+/* Document canvas: landscape proportions on screen */
+.certificate-doc {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #FCFBF7;
+    border: 3px solid #D6B45C;
+    border-radius: 4px;
+    padding: 16px;
+    box-shadow: 0 20px 60px rgba(11, 18, 32, 0.18);
+}
+
+/* Inner navy hairline frame with two quiet corners */
+.cert-frame {
+    position: relative;
+    border: 1px solid #0B1220;
+    padding: 56px 72px 40px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cert-frame::before,
+.cert-frame::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #C89B3C;
+}
+
+.cert-frame::before {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.cert-frame::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Faint brand watermark, never competing with text */
+.cert-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 26rem;
+    line-height: 1;
+    color: #0B1220;
+    opacity: 0.045;
+    pointer-events: none;
+    user-select: none;
+}
+
+.cert-logo {
+    height: 44px;
+    width: auto;
+    margin-bottom: 20px;
+}
+
+/* Title hierarchy: serif display, tracked subtitle */
+.cert-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #0B1220;
+    margin: 0 0 6px;
+}
+
+.cert-title span {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: #64748B;
+    margin-top: 10px;
+}
+
+/* Gold divider with diamond */
+.cert-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto 24px;
+    max-width: 320px;
+}
+
+.cert-divider::before,
+.cert-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #D6B45C;
+}
+
+.cert-divider .diamond {
+    width: 9px;
+    height: 9px;
+    background: #C89B3C;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.cert-present {
+    font-size: 0.9375rem;
+    color: #64748B;
+    margin: 0 0 10px;
+}
+
+/* Learner name: the visual anchor of the document */
+.cert-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #172033;
+    margin: 0 0 10px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+/* BullEdge green accent rule under the learner name */
+.cert-name::after {
+    content: '';
+    display: block;
+    width: 92px;
+    height: 2px;
+    border-radius: 2px;
+    background: #16A34A;
+    margin: 14px auto 0;
+}
+
+.cert-course {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0B1220;
+    margin: 0 0 10px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.cert-detail {
+    font-size: 0.9375rem;
+    color: #64748B;
+    margin: 0 0 36px;
+}
+
+/* Bottom row: date | seal | signature */
+.cert-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.cert-col {
+    font-size: 0.875rem;
+}
+
+.cert-col span {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.cert-col strong {
+    color: #172033;
+    font-size: 1rem;
+}
+
+/* Hand-written brand signature sitting on the rule */
+.cert-col .sig-hand {
+    display: block;
+    font-family: 'Great Vibes', 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive;
+    font-size: 2.125rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.15;
+    color: #0B1220;
+    overflow-wrap: break-word;
+}
+
+.cert-col .sig-line {
+    display: block;
+    border-top: 1px solid #0B1220;
+    padding-top: 6px;
+    margin-top: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.875rem;
+    color: #172033;
+}
+
+/* Gold seal, purely decorative */
+.cert-seal {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #8a6d2b;
+    background: radial-gradient(circle at 35% 30%, #F5E7C1 0%, #E7C873 45%, #C89B3C 100%);
+    border: 2px solid #C89B3C;
+    outline: 1px solid #E7C873;
+    outline-offset: 4px;
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.55), inset 0 -3px 8px rgba(138, 109, 43, 0.45);
+}
+
+.cert-seal span {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.cert-seal strong {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.9375rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Footer strip */
+.cert-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #D6B45C;
+    padding-top: 14px;
+    font-size: 0.8125rem;
+    color: #64748B;
+}
+
+/* Screen-only actions below the document */
+.cert-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+/* Tablet: keep landscape feel, tighten air */
+@media (max-width: 768px) {
+    .cert-frame {
+        padding: 40px 32px 32px;
+    }
+
+    .cert-title {
+        font-size: 2rem;
+    }
+
+    .cert-name {
+        font-size: 1.875rem;
+    }
+
+    .cert-course {
+        font-size: 1.25rem;
+    }
+
+    .cert-seal {
+        width: 104px;
+        height: 104px;
+    }
+
+    .cert-watermark {
+        font-size: 18rem;
+    }
+}
+
+/* Mobile: stack bottom row, never shrink below readable sizes */
+@media (max-width: 480px) {
+    .cert-stage {
+        padding: 24px 12px 40px;
+    }
+
+    .cert-frame {
+        padding: 32px 20px 28px;
+    }
+
+    .cert-title {
+        font-size: 1.5rem;
+    }
+
+    .cert-name {
+        font-size: 1.5rem;
+    }
+
+    .cert-bottom {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cert-foot {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .cert-actions .btn {
+        width: 100%;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background: #FFFFFF !important;
+    }
+
+    /* Screen chrome only - never printed */
+    .navbar,
+    .navbar-container,
+    .navbar-links,
+    .footer,
+    .page-header,
+    .breadcrumb,
+    .pagination,
+    .admin-sidebar,
+    .cert-actions,
+    .btn,
+    .reveal {
+        display: none !important;
+    }
+
+    .main-content {
+        min-height: 0;
+        margin: 0;
+        padding: 0 !important;
+    }
+
+    .cert-stage {
+        padding: 0 !important;
+        background: #FFFFFF !important;
+    }
+
+    /* The certificate alone, edge to edge on A4 landscape */
+    .certificate-doc {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none !important;
+        border-radius: 0;
+        border-width: 3px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .cert-frame {
+        padding: 30px 56px 26px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .cert-logo {
+        height: 34px;
+        margin-bottom: 14px;
+    }
+
+    .cert-title {
+        font-size: 2.1rem;
+    }
+
+    .cert-title span {
+        font-size: 0.8125rem;
+        margin-top: 8px;
+    }
+
+    .cert-divider {
+        margin: 14px auto 18px;
+    }
+
+    .cert-present {
+        font-size: 0.875rem;
+        margin-bottom: 8px;
+    }
+
+    .cert-name {
+        font-size: 1.9rem;
+    }
+
+    .cert-name::after {
+        width: 80px;
+        margin-top: 10px;
+    }
+
+    .cert-course {
+        font-size: 1.2rem;
+    }
+
+    .cert-detail {
+        font-size: 0.875rem;
+        margin-bottom: 22px;
+    }
+
+    .cert-bottom {
+        gap: 18px;
+        margin-bottom: 16px;
+    }
+
+    .cert-seal {
+        width: 96px;
+        height: 96px;
+    }
+
+    .cert-col .sig-hand {
+        font-size: 1.9rem;
+    }
+
+    .cert-col .sig-line {
+        margin-top: 6px;
+    }
+
+    .cert-watermark {
+        font-size: 17rem;
+    }
+
+    .cert-foot {
+        padding-top: 10px;
+        font-size: 0.75rem;
+    }
+}
